@@ -16,8 +16,8 @@
 
   --button-size: 3rem;
   /* About 70 characters of prose per line (ch is the width of a "0", which is
-     wider than an average letter) */
-  --reading-width: 52ch;
+     wider than an average letter, so 60ch measures roughly 70 letters) */
+  --reading-width: 60ch;
   --radius: 0.5rem;
 
   --bg: #ffffff;
@@ -148,15 +148,21 @@ time {
   color: var(--muted);
 }
 
-/* On phones, give a long title its own row under the buttons */
+/* On phones, keep buttons, title and buttons on one row: shrink the buttons
+   to the smallest comfortable tap size and let a long title wrap in the middle */
 @media (max-width: 32rem) {
-  #header:not(.on-post) {
-    grid-template-columns: 1fr 1fr;
+  #header {
+    --button-size: 2.75rem;
+    gap: var(--space-1);
   }
 
-  #header:not(.on-post) .header-title {
-    grid-column: 1 / -1;
-    grid-row: 2;
+  .header-left,
+  .header-right {
+    gap: var(--space-1);
+  }
+
+  .header-title {
+    font-size: 1.2rem;
   }
 }
 
