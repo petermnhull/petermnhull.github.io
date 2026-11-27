@@ -17,7 +17,7 @@ The Adverse Media & Insight product provides a way to automate this final step, 
 
 How do we provide that data? We have a pipeline which scrapes the web for articles and uses machine learning models to figure out who is in the article (i.e. [Named Entity Recognition](https://en.wikipedia.org/wiki/Named-entity_recognition)) and what they've done (i.e. Text Classification). If the models decide that Bob Smith showed up in a BBC article for laundering money, the pipeline then sends that information to somewhere our client-facing systems can access. The pipeline looks like this:
 
-![Pipeline](../images/blog_2022_11_02_a.webp)
+![Pipeline diagram: Article Extraction periodically scrapes news sites such as the BBC and The Guardian; Entity Extraction finds the people and companies mentioned in each sentence; Sentence Classification decides whether they did something dodgy and what kind; the classifications are stored in a database that the client-facing systems read.](../images/blog_2022_11_02_a.webp)
 
 ## What if we want to change a model?
 
@@ -40,7 +40,7 @@ We came up with a solution which automated the process for us, which consisted o
 1. Test Data Extraction - A simple Python script running as a Kubernetes job for pulling test articles from a database and pushing them into the start of the pipeline.
 2. Analysis - A Python script using [Papermill](https://github.com/nteract/papermill) which generated analysis in Jupyter Notebooks. On completion, the results were stored in S3 in the form of HTML files for the completed notebooks, charts and CSVs.
 
-![Pipeline Analysis](../images/blog_2022_11_02_b.webp)
+![Pipeline with analysis diagram: Test Data Extraction pulls test articles with known expected outcomes from a store and pushes them through Article Extraction, Entity Extraction and Sentence Classification. An Analysis step then reads the outputs from the database, calculates results and publishes them.](../images/blog_2022_11_02_b.webp)
 
 This looked ideal, as anytime we want to deploy a new model we can run the pipeline and check if everything looks good in the analysis notebooks.
 
@@ -62,4 +62,4 @@ We also used a "silver test set", i.e. the outputs of the _production_ pipeline.
 
 Forget all the fancy statistical tests and the gold test set; 99% of the business value was in pushing test data, collecting simple summary metrics and automated sampling. So next time we'll churn that out first and then iterate.
 
-A bonus lesson (which is similar to my previous [blog](2022_10_24_mini_data_warehouse.md)): if you have a mechanism for quickly rolling back your deployments and your data, focus on live monitoring and alerting instead of a test suite. Try setting up a canary deployment so you can start serving requests in production as soon as possible - nothing is more valuable than production data!
+A bonus lesson (which is similar to my previous post, [Building a Mini Data Warehouse](2022_10_24_mini_data_warehouse.md)): if you have a mechanism for quickly rolling back your deployments and your data, focus on live monitoring and alerting instead of a test suite. Try setting up a canary deployment so you can start serving requests in production as soon as possible - nothing is more valuable than production data!

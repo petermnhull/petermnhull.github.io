@@ -25,7 +25,7 @@ All of this led to one idea: a Mini Data Warehouse. We needed to be able to quer
 
 This is what the pipeline we came up with looks like:
 
-![Pipeline Part 1](../images/blog_2022_10_24_a.webp)
+![Pipeline diagram: Ambassador forwards client requests to either Arpeggio or AppCA-PHP. Arpeggio handles the request, then asynchronously pushes the request and response to Kafka as events. Kafka Connect sinks the events to S3, where an engineer or customer support can query all Arpeggio requests with Athena.](../images/blog_2022_10_24_a.webp)
 
 ### Kafka Event Middleware
 
@@ -90,7 +90,7 @@ This downside, along with a few other reasons, led us to make some external chan
 
 At the time of writing, the pipeline looks a little something like this:
 
-![Pipeline Part 2](../images/blog_2022_10_24_b.webp)
+![Updated pipeline diagram: Ambassador now forwards every client request to Arpeggio, which calls AppCA-PHP only when it needs to, so all results go to Kafka. Kafka Connect still sinks the events to S3 for querying with Athena.](../images/blog_2022_10_24_b.webp)
 
 This gives us numerous advantages:
 

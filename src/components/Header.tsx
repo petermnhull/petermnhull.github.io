@@ -36,7 +36,7 @@ export default function Header(p: headerProps) {
   // On a post the post's own title is the main heading, otherwise this is.
   const Title = p.postTitle ? "p" : "h1";
   return (
-    <header id="header">
+    <header id="header" className={p.postTitle ? "on-post" : undefined}>
       <nav className="header-left">
         <NavLink className="round-button" to="/" end aria-label="Home">
           🏠
